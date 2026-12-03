@@ -1,0 +1,12 @@
+{
+  "name": "intents-data",
+  "version": "0.1.0",
+  "description": "Ask Claude about swaps made through Aurora's NEAR Intents integrations: volume, fees, routes, wallets, reports, charts and CSV extracts. Connects to the Aurora Intents Data MCP server; sign in with your Aurora portal account.",
+  "author": {
+    "name": "Aurora Labs",
+    "url": "https://aurora.dev"
+  },
+  "homepage": "https://github.com/aurora-is-near/intents-data-plugin",
+  "repository": "https://github.com/aurora-is-near/intents-data-plugin",
+  "keywords": ["aurora", "near-intents", "analytics", "swaps", "growth"]
+}

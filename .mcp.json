@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "intents-data": {
+      "type": "http",
+      "url": "https://intents-api.aurora.dev/mcp"
+    }
+  }
+}

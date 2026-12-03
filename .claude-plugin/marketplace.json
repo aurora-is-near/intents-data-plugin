@@ -1,0 +1,19 @@
+{
+  "name": "aurora-intents-data",
+  "owner": {
+    "name": "Aurora Labs",
+    "url": "https://aurora.dev"
+  },
+  "metadata": {
+    "description": "Aurora's Claude plugins for NEAR Intents swap data."
+  },
+  "plugins": [
+    {
+      "name": "intents-data",
+      "source": "./",
+      "description": "Aurora Intents Data: swap volume, fees, routes, wallets, reports and CSV extracts for Aurora's NEAR Intents integrations.",
+      "version": "0.1.0",
+      "category": "data"
+    }
+  ]
+}
