@@ -3,6 +3,8 @@ name: intents-data
 description: Answer questions about swaps made through Aurora's NEAR Intents integrations using the Aurora Intents Data MCP tools (whoami, integrations, summary, swaps, lookup, tokens). Use for swap volume, swap counts, Aurora and integrator fees, wallets/recipients, chains, tokens, routes, amount bands, refund and failure rates, weekly or monthly reports per integration, charts, CRM or CSV extracts of wallets or swaps, and for finding the swap behind a deposit address, tx hash, intent hash, quote id or wallet from a support ticket. Covers named integrations such as Coca, Solflare, MyTonWallet/MTW, Wowmax, Payprotocol, xPortal, Widget Studio, Nectarfi, zkSNARKS and Near Mobile/Peersyst, and the api / pda / ic products.
 ---
 
+<!-- Never put a dollar sign directly before a number in this file: Claude Code replaces it with a word of the user's question. -->
+
 # Aurora Intents Data
 
 Read-only data about swaps made through Aurora's NEAR Intents (1Click) integrations, served by
@@ -153,7 +155,7 @@ destination separately and subtract the swaps where both sides are on that chain
 
 - **Amount bands**: use `minAmountUsd` / `maxAmountUsd`, one call per band, with adjacent,
   non-overlapping bounds. Bands are based on `amountInUsd`. `minAmountUsd` is inclusive and
-  `maxAmountUsd` exclusive, so `<$5` is `maxAmountUsd: 5` and the bands `[0,5)`, `[5,50)`, `[50,∞)`
+  `maxAmountUsd` exclusive, so "under 5 USD" is `maxAmountUsd: 5` and the bands `[0,5)`, `[5,50)`, `[50,∞)`
   meet without gaps or overlaps.
 - **Top N** (routes, tokens, chains, integrations, wallets): `groupBy` the dimension with
   `orderBy: "volumeUsd"` (or `"count"`) and `limit: N`. The server sorts and cuts the list; say
@@ -180,7 +182,7 @@ destination separately and subtract the swaps where both sides are on that chain
 ## Output
 
 - Lead with the answer (the number), then the window (UTC), scope (integrations, products,
-  statuses), definitions used, and freshness. Round USD to whole dollars above $1,000 and to
+  statuses), definitions used, and freshness. Round USD to whole dollars above 1,000 USD and to
   cents below.
 - **Tables** for breakdowns. Include a total row when it's meaningful (not for distinct counts).
 - **Charts**: build them only from tool results, never from estimated numbers. Use a line or bar
@@ -198,7 +200,7 @@ destination separately and subtract the swaps where both sides are on that chain
 ## Worked examples
 
 See [references/examples.md](references/examples.md) for 12 growth-team questions mapped to
-tool calls. Includes the <$5-on-Tron question, weekly reports, top routes, new vs returning
+tool calls. Includes the under-5-USD-on-Tron question, weekly reports, top routes, new vs returning
 recipients, refund rates and a CRM extract of top wallets.
 
 ## Glossary
