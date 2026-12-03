@@ -15,14 +15,33 @@ All access is read-only.
 
 ## Install in Claude Code
 
-```
-/plugin marketplace add aurora-is-near/intents-data-plugin
-/plugin install intents-data@aurora-intents-data
-```
+You need GitHub access to `aurora-is-near/intents-data-plugin`, as the repo is private.
 
-Then run `/mcp`, select **intents-data** and choose **Authenticate**. A browser window opens on
-the Aurora portal. Sign in, approve access, and you're done. Claude Code refreshes the
-connection on its own after that.
+1. Add the marketplace and install the plugin:
+
+   ```
+   /plugin marketplace add aurora-is-near/intents-data-plugin
+   /plugin install intents-data@aurora-intents-data
+   ```
+
+2. Load it: run `/reload-plugins` on its own, or restart Claude Code. It should report
+   `1 plugin MCP server`.
+3. Sign in: run `/mcp` on its own, with nothing after it. The server is listed as
+
+   ```
+   ⚠ plugin:intents-data:intents-data   needs sign-in
+   ```
+
+   The warning only means you haven't signed in yet. Select that line and press Enter. A
+   browser window opens on the Aurora portal: sign in and click **Allow**. `/mcp` then says
+   `Signed in and connected to plugin:intents-data:intents-data`.
+
+   You can also skip `/mcp` and just ask a question. Claude replies with the sign-in link.
+
+You only sign in once. Claude Code refreshes the connection on its own after that.
+
+If you have the older `anthropic-skills:intents-data` skill (the local Explorer proxy), turn it
+off, so Claude doesn't answer through it instead.
 
 To try a local checkout instead: `/plugin marketplace add ./path/to/intents-data-plugin`.
 
