@@ -11,7 +11,8 @@ This repo holds two things:
 - **The `intents-data` skill.** It teaches Claude the data: what volume and fees mean, the
   api / pda / ic products, integration names, and how to answer common growth questions.
 
-All access is read-only.
+All access is read-only. The same server also works in ChatGPT: see
+[Install in ChatGPT](#install-in-chatgpt).
 
 ## Install in Claude Code
 
@@ -60,6 +61,36 @@ Staging: to point at staging, change the URL in `.mcp.json` to
    of the zip, and upload it under Settings → Capabilities → Skills. An org admin can upload it
    once for the whole organisation.
 
+## Install in ChatGPT
+
+ChatGPT connects to the same MCP server. It works on personal Plus and Pro accounts, and on
+Business, Enterprise and Edu workspaces. Use ChatGPT on the web (chatgpt.com) for setup.
+
+1. **Add the server.** Open **Plugins** (some accounts call it **Apps**), click **+**, and
+   choose **Create custom MCP server** (on older menus, **Create MCP App**).
+   - Name: `Aurora Intents Data`
+   - URL: `https://intents-api.aurora.dev/mcp`
+   - Authentication: **OAuth**. Leave the client ID and secret empty: ChatGPT registers itself.
+
+   If you don't see the option, turn on **Developer mode** at
+   [chatgpt.com/settings/security](https://chatgpt.com/settings/security), then go back to
+   Plugins.
+2. **Sign in.** ChatGPT opens the Aurora portal, which asks you to connect ChatGPT to Aurora
+   Intents. Sign in and click **Allow**.
+3. **Use it.** In a new chat, pick **Aurora Intents Data** from the **+** menu, then ask a
+   question, for example "Using Aurora Intents Data, what was swap volume yesterday by
+   integration?"
+
+On a Business, Enterprise or Edu workspace, an admin or owner adds the server once and
+publishes it to the workspace. They may need to turn on developer mode in the workspace settings
+first. Each person still signs in as themselves.
+
+**The skill.** ChatGPT Skills are available on Business, Enterprise, Healthcare and Edu, not on
+personal accounts. Where you have them, zip `skills/intents-data` as for claude.ai and upload
+it under **Plugins → Skills → Upload from your computer**. Without the skill, ChatGPT still
+follows the server's own rules (successful swaps only, UTC windows, freshness), but knows less
+about integration names and how to build reports.
+
 ## What you can ask
 
 - "What was the volume of <$5 transactions on Tron across Coca and Solflare in the last 10 hours?"
@@ -83,15 +114,15 @@ separately. More worked examples are in
 You see exactly what the Aurora portal lets you see. Nothing more:
 
 - **Aurora staff** (portal staff role `support` or `admin`) see every organisation and key,
-  confidential swaps included. Connected through Claude, an `admin` gets the same read-only
-  access as `support`.
+  confidential swaps included. Connected through Claude or ChatGPT, an `admin` gets the same
+  read-only access as `support`.
 - **Organisation members** see only their own organisations' keys and swaps.
 - **Sign-in** goes through the Aurora portal with Privy, the same login as the portal. If you
   don't have a portal account, ask an Aurora admin for one.
 - **Changes apply immediately.** If you're removed from an org, or lose a staff role, it takes
   effect on your next question.
-- **Revoking access**: in the Aurora portal, open **Connected apps** and revoke Claude. You can
-  also remove the connector in Claude.
+- **Revoking access**: in the Aurora portal, open **Connected apps** and revoke Claude or
+  ChatGPT. You can also remove the connector in Claude, or the app in ChatGPT.
 
 ## Repo layout
 
