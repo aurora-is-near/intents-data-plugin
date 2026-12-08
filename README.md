@@ -117,6 +117,9 @@ You see exactly what the Aurora portal lets you see. Nothing more:
   confidential swaps included. Connected through Claude or ChatGPT, an `admin` gets the same
   read-only access as `support`.
 - **Organisation members** see only their own organisations' keys and swaps.
+- **Key names**: staff, and anyone signed in with an `@aurora.dev` email, see Aurora's
+  internal name for each key (for example "Solflare - PRODUCTION"). Everyone else sees the
+  names their organisation gave its keys.
 - **Sign-in** goes through the Aurora portal with Privy, the same login as the portal. If you
   don't have a portal account, ask an Aurora admin for one.
 - **Changes apply immediately.** If you're removed from an org, or lose a staff role, it takes
