@@ -187,8 +187,8 @@ destination separately and subtract the swaps where both sides are on that chain
 - **Tables** for breakdowns. Include a total row when it's meaningful (not for distinct counts).
 - **Charts**: build them only from tool results, never from estimated numbers. Use a line or bar
   chart for daily/weekly series and a horizontal bar chart for top-N. Label the axes with units
-  and the UTC window. In Claude Code, write a small script (e.g. Python + matplotlib) that saves a
-  PNG. In claude.ai, use an artifact or the analysis tool.
+  and the UTC window. Use your own chart or artifact feature if you have one; otherwise write a
+  small script (e.g. Python + matplotlib) in your code or analysis tool that saves a PNG.
 - **CSV files**: for extracts, write the CSV the tool returned (or the combined rows from all pages
   and chunks) to a file with a header row and a name like
   `coca-swaps-2026-11-01_2026-12-01.csv`. Say how many rows it has and which filters produced it.

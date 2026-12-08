@@ -1,6 +1,6 @@
 {
   "name": "intents-data",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Ask Claude about swaps made through Aurora's NEAR Intents integrations: volume, fees, routes, wallets, reports, charts and CSV extracts. Connects to the Aurora Intents Data MCP server; sign in with your Aurora portal account.",
   "author": {
     "name": "Aurora Labs",
