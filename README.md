@@ -2,9 +2,7 @@
 
 Ask your AI assistant about swaps made through Aurora's NEAR Intents integrations, in plain
 English: volume, fees, routes, wallets, refund rates, weekly reports, charts and CSV extracts.
-It works in [Claude Code](#install-in-claude-code),
-[claude.ai and the Claude desktop app](#install-in-claudeai-and-the-claude-desktop-app), and
-[ChatGPT](#install-in-chatgpt).
+It works in Claude Code, claude.ai and ChatGPT.
 
 This repo holds two things:
 
@@ -51,7 +49,7 @@ To try a local checkout instead: `/plugin marketplace add ./path/to/intents-data
 Staging: to point at staging, change the URL in `.mcp.json` to
 `https://staging-intents-api.aurora.dev/mcp`.
 
-## Install in claude.ai (and the Claude desktop app)
+## Install in claude.ai
 
 1. **Add the connector.** Go to Settings → Connectors → **Add custom connector**.
    - Name: `Aurora Intents Data`
