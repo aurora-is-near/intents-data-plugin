@@ -1,18 +1,20 @@
-# Aurora Intents Data for Claude
+# Aurora Intents Data
 
-Ask Claude about swaps made through Aurora's NEAR Intents integrations, in plain English:
-volume, fees, routes, wallets, refund rates, weekly reports, charts and CSV extracts.
+Ask your AI assistant about swaps made through Aurora's NEAR Intents integrations, in plain
+English: volume, fees, routes, wallets, refund rates, weekly reports, charts and CSV extracts.
+It works in [Claude Code](#install-in-claude-code),
+[claude.ai and the Claude desktop app](#install-in-claudeai-and-the-claude-desktop-app), and
+[ChatGPT](#install-in-chatgpt).
 
 This repo holds two things:
 
-- **The connector config.** It points Claude at the Aurora Intents Data MCP server,
+- **The connector config.** It points the assistant at the Aurora Intents Data MCP server,
   `https://intents-api.aurora.dev/mcp`. The server uses Streamable HTTP and OAuth, and you sign in
   with your Aurora portal account.
-- **The `intents-data` skill.** It teaches Claude the data: what volume and fees mean, the
+- **The `intents-data` skill.** It teaches the assistant the data: what volume and fees mean, the
   api / pda / ic products, integration names, and how to answer common growth questions.
 
-All access is read-only. The same server also works in ChatGPT: see
-[Install in ChatGPT](#install-in-chatgpt).
+All access is read-only.
 
 ## Install in Claude Code
 
@@ -104,7 +106,7 @@ about integration names and how to build reports.
 - "What happened to the swap with deposit address `…`?"
 - "Aurora's fee revenue yesterday, by integration."
 
-Claude states the time window (in UTC), the scope and the data freshness with every answer.
+Every answer states the time window (in UTC), the scope and the data freshness.
 Volume counts successful swaps only. Aurora's fee and the integrator's fee are reported
 separately. More worked examples are in
 [`skills/intents-data/references/examples.md`](skills/intents-data/references/examples.md).
