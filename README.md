@@ -14,9 +14,11 @@ This repo holds two things:
 
 All access is read-only.
 
-## Install in Claude Code
+The Aurora portal's **AI assistants** page walks you through the same setup, with an
+**Add to Claude** button that fills in the connector for you:
+[portal.intents.aurora.dev/assistants](https://portal.intents.aurora.dev/assistants).
 
-You need GitHub access to `aurora-is-near/intents-data-plugin`, as the repo is private.
+## Install in Claude Code
 
 1. Add the marketplace and install the plugin:
 
@@ -57,9 +59,11 @@ Staging: to point at staging, change the URL in `.mcp.json` to
 
    Click **Connect** and sign in through the Aurora portal. On Team and Enterprise plans, an org
    owner can add the connector once for everyone. Each person still signs in as themselves.
-2. **Add the skill.** Zip the `skills/intents-data` folder, so that `intents-data/` is at the top
-   of the zip, and upload it under Settings → Capabilities → Skills. An org admin can upload it
-   once for the whole organisation.
+   You can skip the typing: [this link](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Aurora%20Intents%20Data&connectorUrl=https%3A%2F%2Fintents-api.aurora.dev%2Fmcp)
+   opens the same dialog with both filled in.
+2. **Add the skill.** Download [`intents-data.zip`](https://github.com/aurora-is-near/intents-data-plugin/releases/download/skill/intents-data.zip) and upload it under
+   Settings → Capabilities → Skills. An org admin can upload it once for the whole organisation.
+   The zip is rebuilt from `skills/intents-data` on every change.
 
 ## Install in ChatGPT
 
@@ -86,7 +90,7 @@ publishes it to the workspace. They may need to turn on developer mode in the wo
 first. Each person still signs in as themselves.
 
 **The skill.** ChatGPT Skills are available on Business, Enterprise, Healthcare and Edu, not on
-personal accounts. Where you have them, zip `skills/intents-data` as for claude.ai and upload
+personal accounts. Where you have them, download [`intents-data.zip`](https://github.com/aurora-is-near/intents-data-plugin/releases/download/skill/intents-data.zip) and upload
 it under **Plugins → Skills → Upload from your computer**. Without the skill, ChatGPT still
 follows the server's own rules (successful swaps only, UTC windows, freshness), but knows less
 about integration names and how to build reports.

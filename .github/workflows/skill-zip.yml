@@ -1,0 +1,40 @@
+# Publishes skills/intents-data as a zip for claude.ai and ChatGPT, which take
+# a skill only as an upload. The Aurora portal links to the asset at
+# releases/download/skill/intents-data.zip, so the tag and file name are
+# fixed: the `skill` tag moves to each new build.
+name: Skill zip
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skill-zip
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # `intents-data/` must be the zip's top level.
+      - name: Build the zip
+        run: cd skills && zip -r ../intents-data.zip intents-data
+
+      - name: Publish to the `skill` release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push --force origin "HEAD:refs/tags/skill"
+          if ! gh release view skill >/dev/null 2>&1; then
+            gh release create skill --verify-tag --latest=false \
+              --title "intents-data skill" \
+              --notes "The intents-data skill as a zip, for claude.ai and ChatGPT. Rebuilt on every change to skills/."
+          fi
+          gh release upload skill intents-data.zip --clobber
