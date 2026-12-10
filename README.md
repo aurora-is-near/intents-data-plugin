@@ -97,16 +97,16 @@ about integration names and how to build reports.
 
 ## What you can ask
 
-- "What was the volume of <$5 transactions on Tron across Coca and Solflare in the last 10 hours?"
-- "Give me last week's report for MyTonWallet, with a daily chart."
-- "Weekly volume per integration for November, as a chart."
-- "Top 10 routes by volume in the last 30 days."
-- "How much came through persistent deposit addresses vs the API vs Intents Connect last month?"
+- "What was the volume of <$5 transactions on Tron in the last 10 hours?"
+- "Give me last week's report with a daily chart."
+- "Weekly volume per API key for November as a chart."
+- "Top 10 routes by volume over the last 30 days."
+- "How much came through persistent deposit addresses, the API, and Intents Connect last month?"
 - "Refund rate per integration this month. Is anyone unusually high?"
-- "How many of Coca's recipients last week were new?"
+- "How many recipients were new last week?"
 - "Export the top 100 wallets by volume in Q4 as a CSV for the CRM."
-- "What happened to the swap with deposit address `…`?"
-- "Aurora's fee revenue yesterday, by integration."
+- "What happened to the swap involving deposit address `…`?"
+- "Show my revenue from yesterday, split by API key."
 
 Every answer states the time window (in UTC), the scope and the data freshness.
 Volume counts successful swaps only. Aurora's fee and the integrator's fee are reported
