@@ -1,6 +1,6 @@
 ---
 name: intents-data
-description: Answer questions about swaps made through Aurora's NEAR Intents integrations using the Aurora Intents Data MCP tools (whoami, integrations, summary, swaps, lookup, tokens). Use for swap volume, swap counts, Aurora and integrator fees, wallets/recipients, chains, tokens, routes, amount bands, refund and failure rates, weekly or monthly reports per integration, charts, CRM or CSV extracts of wallets or swaps, and for finding the swap behind a deposit address, tx hash, intent hash, quote id or wallet from a support ticket. Covers named integrations such as Coca, Solflare, MyTonWallet/MTW, Wowmax, Payprotocol, xPortal, Widget Studio, Nectarfi, zkSNARKS and Near Mobile/Peersyst, and the api / pda / ic products.
+description: Answer questions about swaps made through Aurora's NEAR Intents integrations using the Aurora Intents Data MCP tools (whoami, integrations, summary, swaps, lookup, tokens, incidents). Use for swap volume, swap counts, Aurora and integrator fees, wallets/recipients, chains, tokens, routes, amount bands, refund and failure rates, weekly or monthly reports per integration, charts, CRM or CSV extracts of wallets or swaps, and for finding the swap behind a deposit address, tx hash, intent hash, quote id or wallet from a support ticket. Also, for staff, the history of 1Click incidents (chains, tokens or addresses paused for deposits or withdrawals), and whether an incident explains a drop in volume or a refund spike. Covers named integrations such as Coca, Solflare, MyTonWallet/MTW, Wowmax, Payprotocol, xPortal, Widget Studio, Nectarfi, zkSNARKS and Near Mobile/Peersyst, and the api / pda / ic products.
 ---
 
 <!-- Never put a dollar sign directly before a number in this file: Claude Code replaces it with a word of the user's question. -->
@@ -29,6 +29,7 @@ the numbers.
 | Raw swap rows, a CSV extract, per-wallet rankings | `swaps` without `groupBy` (paginate) |
 | One swap from a support ticket identifier | `lookup { query }` |
 | Asset metadata, chain names, decimals, current price | `tokens` |
+| 1Click incidents: what was paused, and when (staff only) | `incidents` |
 
 Rules of thumb:
 
@@ -97,6 +98,52 @@ numbers as a full day.
 - **Confidentiality**: `confidential` swaps settle on the Confidential Intents rails. `public`
   ones don't. Both are included by default for users who may see them. Filter or group by
   `confidentiality` only when asked, or when it explains a difference.
+
+## Incidents (staff only)
+
+`incidents` lists 1Click (Shield) incidents: times when 1Click paused deposits, withdrawals or
+both for a chain, a token or an address. Swaps through a paused route are refused or refunded.
+
+- **Staff only.** Anyone without a staff role gets an error saying a staff role is required.
+  Only then say that incident history is for Aurora staff; don't retry or try another tool to
+  get it. If there is no `incidents` tool at all, the server hasn't been updated yet: say the
+  feature isn't available yet, not that the user lacks access.
+- **Coverage.** A sync records the feed every 15 minutes, starting from when that sync was
+  set up. Incidents resolved before then aren't there, so "all time" means "since recording
+  began": say so. An incident shorter than 15 minutes may be missing or look longer than it was.
+- **Fields.** `scopeType` is what was paused: `chain`, `chain_all`, `token` or `address`.
+  `scopeValue` is which chain, asset id or address; `*` means all of them. `direction` is
+  `deposit`, `withdraw`, or `*` (or null) for both. `publicDescription` is what users were
+  shown; `description` and `resolveDescription` are internal notes, and `resolvedBy` names who
+  resolved it. Quote the internal fields to staff only when they ask about the incident itself.
+- **Status and times.** `status` is `pending` while 1Click still lists the incident and
+  `resolved` from the first sync that no longer does. `firstSeenAt` is when we first recorded
+  it, `openedAt` when its current spell began (later than `firstSeenAt` if it was resolved and
+  reopened), `resolvedAt` when we saw it end. `upstreamCreatedAt` / `upstreamResolvedAt` are
+  1Click's own times; prefer them when set, and say which you used.
+- **Windows.** `from` / `to` (ISO datetimes, `to` exclusive) return every incident that was
+  pending at some point in the window, not only those opened in it. There is no 31-day cap.
+  Only the latest spell's end is kept, so an incident that was resolved and later reopened
+  (`openedAt` later than `firstSeenAt`) also matches windows in the gap between its spells.
+  Before tying such an incident to something in the window, say it may not have been active
+  then.
+- **Paging.** Every call is paged, newest first, 50 per page by default, with or without a
+  window. Pass `perPage: 200` and follow `nextPage` until it is null, and check you have
+  `total` incidents before saying none matched.
+- **Incidents and swaps.** To check whether an incident explains a dip or a refund spike, take
+  its scope and times, then run `swaps` over the same window, grouped by `hour` and `status`.
+  Filter by the incident's scope:
+  - `chain`: `originChains` for a `deposit` pause, `destinationChains` for `withdraw`, and each
+    side in turn for `*`. `chain_all` or a `*` value: no chain filter.
+  - `token`: `scopeValue` is an asset id, which `swaps` can't filter on. Look it up with
+    `tokens` to get its symbol and chain, then filter by symbol and chain on the matching side.
+  - `address`: pass it as `recipient` (which also matches refund addresses).
+
+  Compare with the same hours a week earlier. Say it's a match in time, not proof of cause.
+- **Freshness.** `freshness` on an `incidents` result is about swaps, not incidents. Quote
+  `lastSyncAt` instead: the last time the incident sync ran. It is null while nothing is
+  pending, and then the sync time is unknown. If it's well over 15 minutes old, say the
+  incident list may be stale.
 
 ## Products (referral suffixes)
 
@@ -199,9 +246,9 @@ destination separately and subtract the swaps where both sides are on that chain
 
 ## Worked examples
 
-See [references/examples.md](references/examples.md) for 12 growth-team questions mapped to
+See [references/examples.md](references/examples.md) for 13 growth-team questions mapped to
 tool calls. Includes the under-5-USD-on-Tron question, weekly reports, top routes, new vs returning
-recipients, refund rates and a CRM extract of top wallets.
+recipients, refund rates, a CRM extract of top wallets and incidents behind a refund spike.
 
 ## Glossary
 
@@ -219,5 +266,6 @@ recipients, refund rates and a CRM extract of top wallets.
 - **Volume**: USD value in, summed over SUCCESS swaps.
 - **Aurora fee / integrator fee**: app fees split by who receives them (see Definitions).
 - **Confidential swap**: settled on the Confidential Intents rails.
+- **Incident**: a pause 1Click put on deposits and/or withdrawals for a chain, token or address.
 - **Staff**: Aurora employees with a portal staff role (`support` = read everything, change
   nothing; `admin`).
