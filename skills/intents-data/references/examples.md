@@ -249,6 +249,38 @@ so and ask for another identifier (an origin tx hash or the recipient address).
 
 ---
 
+## 13. Incidents behind a refund spike (staff only)
+
+> Refunds on Tron jumped yesterday afternoon. Was there an incident?
+
+1. Incidents pending at any point yesterday:
+   ```json
+   incidents { "from": "2026-12-01T00:00:00Z", "to": "2026-12-02T00:00:00Z", "perPage": 200 }
+   ```
+   Follow `nextPage` until it is null. Keep the ones whose scope covers Tron: `chain_all`;
+   `chain` with `scopeValue` `tron` or `*`; or a `token` whose asset id `tokens` places on Tron
+   (note its symbol for step 2). If one was reopened (`openedAt` later than `firstSeenAt`),
+   it may not have been active yesterday at all: say so.
+2. For each one, the swaps over its hours, by status. A `withdraw` pause hits swaps going to
+   Tron, so filter on the destination side; for `deposit`, the origin side; for `*`, check both.
+   For a token incident, add its symbol (`destinationSymbols` here):
+   ```json
+   swaps { "from": "2026-12-01T12:00:00Z", "to": "2026-12-01T18:00:00Z",
+           "destinationChains": ["tron"],
+           "statuses": ["SUCCESS", "REFUNDED", "FAILED"],
+           "groupBy": ["hour", "status"] }
+   ```
+3. The same call a week earlier (24 Nov, same hours) as a baseline.
+
+Answer: each matching incident with its scope, direction, start and end (UTC, saying whether
+these are 1Click's times or our sync's), and `publicDescription`; `lastSyncAt` as the incident
+data's freshness; then the refund rate during the
+incident against the baseline. Call it a match in time, not proof of cause. If no incident
+covers Tron, say so, and note that incidents shorter than 15 minutes may not have been recorded.
+If the tool says a staff role is required, say that incident history is for Aurora staff.
+
+---
+
 ## Bonus: headline numbers
 
 > What was total volume and Aurora revenue yesterday?
